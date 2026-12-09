@@ -1,0 +1,356 @@
+{
+  "version": "EP06 / 2026-12-09",
+  "reference_mod_sha256": "09a83c815866e32f6b10508126c8b60645c3de9831d923ee8d8789b8bb323bac",
+  "source_files": [
+    {
+      "file": "mod/AirMotion.cs",
+      "recording_tree_sha256": "e92a42dfab60c31ae1cf170300bdee4972c32d1afa7767a9f63139cd513c1675",
+      "review_copy_sha256": "e92a42dfab60c31ae1cf170300bdee4972c32d1afa7767a9f63139cd513c1675"
+    },
+    {
+      "file": "mod/Approach.cs",
+      "recording_tree_sha256": "b8aad72d28760460dfd67a7cba1db581800cee370166fd126c6c9a61ff667ddd",
+      "review_copy_sha256": "b8aad72d28760460dfd67a7cba1db581800cee370166fd126c6c9a61ff667ddd"
+    },
+    {
+      "file": "mod/ApproachGeometry.cs",
+      "recording_tree_sha256": "a86254013cc393b92ffd050f6c63f3c1d2faaf0f0adbc2865aec8107f6567fea",
+      "review_copy_sha256": "a86254013cc393b92ffd050f6c63f3c1d2faaf0f0adbc2865aec8107f6567fea"
+    },
+    {
+      "file": "mod/ApproachTerrain.cs",
+      "recording_tree_sha256": "b8985eced973da378069cc7f456587124fea3239f1242c815f5712a289bcdc88",
+      "review_copy_sha256": "b8985eced973da378069cc7f456587124fea3239f1242c815f5712a289bcdc88"
+    },
+    {
+      "file": "mod/CameraInput.cs",
+      "recording_tree_sha256": "c6f7647d726275b06d0cdb1e91b0b574c0caffa5b4ecd1c97f23eaf52a5095a3",
+      "review_copy_sha256": "c6f7647d726275b06d0cdb1e91b0b574c0caffa5b4ecd1c97f23eaf52a5095a3"
+    },
+    {
+      "file": "mod/CapturePause.cs",
+      "recording_tree_sha256": "285c8631921485584c667fbaa4c1092ffe205a75a199a67f24bb34e0cb2e13a3",
+      "review_copy_sha256": "285c8631921485584c667fbaa4c1092ffe205a75a199a67f24bb34e0cb2e13a3"
+    },
+    {
+      "file": "mod/ContinuousWalk.cs",
+      "recording_tree_sha256": "8adee39b603bbe4e619aacb03e8ccb810b3581644fe5af71e28a02a53b774545",
+      "review_copy_sha256": "8adee39b603bbe4e619aacb03e8ccb810b3581644fe5af71e28a02a53b774545"
+    },
+    {
+      "file": "mod/DirectedJump.cs",
+      "recording_tree_sha256": "9f0c09898b6b0044a8e2ff6d7653229a0f561cbb61dbe4c0ab4dc2883d59f54a",
+      "review_copy_sha256": "9f0c09898b6b0044a8e2ff6d7653229a0f561cbb61dbe4c0ab4dc2883d59f54a"
+    },
+    {
+      "file": "mod/ExploreNavigation.cs",
+      "recording_tree_sha256": "ac73269a63e7e12ef26748b38e6a32de11bc25b4f2f831c4cc385b6fde2d5acc",
+      "review_copy_sha256": "ac73269a63e7e12ef26748b38e6a32de11bc25b4f2f831c4cc385b6fde2d5acc"
+    },
+    {
+      "file": "mod/FlightRules.cs",
+      "recording_tree_sha256": "80270fcabe3fa1f90922e539856463e08bfd7b5a2d311c6bb8f586cfd9188549",
+      "review_copy_sha256": "80270fcabe3fa1f90922e539856463e08bfd7b5a2d311c6bb8f586cfd9188549"
+    },
+    {
+      "file": "mod/FlightSafety.cs",
+      "recording_tree_sha256": "a4cb9dc92f2e65a0ca28debe625f73a9a6de95d4470faa414a7cbf58999de636",
+      "review_copy_sha256": "a4cb9dc92f2e65a0ca28debe625f73a9a6de95d4470faa414a7cbf58999de636"
+    },
+    {
+      "file": "mod/FootingSurvey.cs",
+      "recording_tree_sha256": "5f12f279c5ff3537eb7b9f19028cc70317b1f38e06723437bc94698529876f6b",
+      "review_copy_sha256": "5f12f279c5ff3537eb7b9f19028cc70317b1f38e06723437bc94698529876f6b"
+    },
+    {
+      "file": "mod/IslandSeparation.cs",
+      "recording_tree_sha256": "d70b5dc88a40b2faf992b2b1347d25061adaadd84a3349136619fa56d03cb9b8",
+      "review_copy_sha256": "d70b5dc88a40b2faf992b2b1347d25061adaadd84a3349136619fa56d03cb9b8"
+    },
+    {
+      "file": "mod/KnownBodies.cs",
+      "recording_tree_sha256": "f736baebe2ef7c976ff78198c832def401d7a1df05109ee5ae3a88f5356c4fa0",
+      "review_copy_sha256": "f736baebe2ef7c976ff78198c832def401d7a1df05109ee5ae3a88f5356c4fa0"
+    },
+    {
+      "file": "mod/KnownBodyNames.cs",
+      "recording_tree_sha256": "1e8a902842f87201f33698513ba6478c092e161c442cb563b040437a72bff59a",
+      "review_copy_sha256": "1e8a902842f87201f33698513ba6478c092e161c442cb563b040437a72bff59a"
+    },
+    {
+      "file": "mod/LandingScreen.cs",
+      "recording_tree_sha256": "ce17bbfeaa89fa55b71a954847dac78c799aaa9917f60165b27135cdba72b19b",
+      "review_copy_sha256": "ce17bbfeaa89fa55b71a954847dac78c799aaa9917f60165b27135cdba72b19b"
+    },
+    {
+      "file": "mod/LocalFlight.cs",
+      "recording_tree_sha256": "c15d6aa3e524b0509aa0bc235bbd0110c05aea3beed8d6dcdcbd44ea6031998c",
+      "review_copy_sha256": "c15d6aa3e524b0509aa0bc235bbd0110c05aea3beed8d6dcdcbd44ea6031998c"
+    },
+    {
+      "file": "mod/MasterAudioCapture.cs",
+      "recording_tree_sha256": "b0d20064208bc62862641c2fb024032109860ba1c8062a77aad2971b68b74b23",
+      "review_copy_sha256": "b0d20064208bc62862641c2fb024032109860ba1c8062a77aad2971b68b74b23"
+    },
+    {
+      "file": "mod/NearbyInteractions.cs",
+      "recording_tree_sha256": "8714c071342124837d5933863b8f06f47d664a76bfc53b7a7eac2cd1aee7e533",
+      "review_copy_sha256": "8714c071342124837d5933863b8f06f47d664a76bfc53b7a7eac2cd1aee7e533"
+    },
+    {
+      "file": "mod/NearbyRefreshSchedule.cs",
+      "recording_tree_sha256": "714f1ea21a605285a378cada9f31b0a1c2521981c137360991ac9dba6fdbba8a",
+      "review_copy_sha256": "714f1ea21a605285a378cada9f31b0a1c2521981c137360991ac9dba6fdbba8a"
+    },
+    {
+      "file": "mod/NomaiTextVisibility.cs",
+      "recording_tree_sha256": "9c5bc1b287c6f37ca59cd05992de84315e9e9d35d6164d15c8019dc10e6745c0",
+      "review_copy_sha256": "9c5bc1b287c6f37ca59cd05992de84315e9e9d35d6164d15c8019dc10e6745c0"
+    },
+    {
+      "file": "mod/ObservationWatch.cs",
+      "recording_tree_sha256": "91b92660bc51398972d54b39b491ba18c2c3d99255a17752b6fe89c8894e4f02",
+      "review_copy_sha256": "91b92660bc51398972d54b39b491ba18c2c3d99255a17752b6fe89c8894e4f02"
+    },
+    {
+      "file": "mod/OutdoorLeapRules.cs",
+      "recording_tree_sha256": "15db8b706f7fefb41381a43b0e2a8e84d286717e5f876d0b378187ca9933d2f3",
+      "review_copy_sha256": "15db8b706f7fefb41381a43b0e2a8e84d286717e5f876d0b378187ca9933d2f3"
+    },
+    {
+      "file": "mod/PlanetAtlas.cs",
+      "recording_tree_sha256": "13b4b454c42c2fb6ae5479c9cf4bed0029165883c8575859125bdeb70414cd4a",
+      "review_copy_sha256": "13b4b454c42c2fb6ae5479c9cf4bed0029165883c8575859125bdeb70414cd4a"
+    },
+    {
+      "file": "mod/PlanetLanding.cs",
+      "recording_tree_sha256": "74c80ee9143b1d19d3e98d8da6993aa748fd2ec1152796cee82ad09d901e3b05",
+      "review_copy_sha256": "74c80ee9143b1d19d3e98d8da6993aa748fd2ec1152796cee82ad09d901e3b05"
+    },
+    {
+      "file": "mod/PointNavigation.cs",
+      "recording_tree_sha256": "815a0bd07c968c33bb3bfaa78185c46e7895d115e3fb348971fec83cccf78f45",
+      "review_copy_sha256": "815a0bd07c968c33bb3bfaa78185c46e7895d115e3fb348971fec83cccf78f45"
+    },
+    {
+      "file": "mod/ScoutBindings.cs",
+      "recording_tree_sha256": "bf8e9e76b1d38a9efc72a287d3341b0ec22cf5cb2c71655013ad3d5a093b8167",
+      "review_copy_sha256": "bf8e9e76b1d38a9efc72a287d3341b0ec22cf5cb2c71655013ad3d5a093b8167"
+    },
+    {
+      "file": "mod/SelectedFlight.cs",
+      "recording_tree_sha256": "f1343b022f58258be7a885ac47faf1ab5fcbdb2dc1b4b00d066c97ef185e890c",
+      "review_copy_sha256": "f1343b022f58258be7a885ac47faf1ab5fcbdb2dc1b4b00d066c97ef185e890c"
+    },
+    {
+      "file": "mod/ShipAltitudeHold.cs",
+      "recording_tree_sha256": "d981f40392d12d483f9f7c255ef127e3871c9c35a6c04fc15c98424f3e276409",
+      "review_copy_sha256": "d981f40392d12d483f9f7c255ef127e3871c9c35a6c04fc15c98424f3e276409"
+    },
+    {
+      "file": "mod/ShipLogRecordingClock.cs",
+      "recording_tree_sha256": "d7451a97fcac1bb56684834c93896237b03f8b0a347a8578a95dc6352642dda8",
+      "review_copy_sha256": "d7451a97fcac1bb56684834c93896237b03f8b0a347a8578a95dc6352642dda8"
+    },
+    {
+      "file": "mod/ShoreSurvey.cs",
+      "recording_tree_sha256": "c0fb5786488ff0a78cc804ef7fb0b1d16defd3c9d54fc9ca0668efcf3a9dc6e1",
+      "review_copy_sha256": "c0fb5786488ff0a78cc804ef7fb0b1d16defd3c9d54fc9ca0668efcf3a9dc6e1"
+    },
+    {
+      "file": "mod/SignalscopeAssist.cs",
+      "recording_tree_sha256": "5600a02e1a42031a573bdbe6acc05e90ff8d9a0f071d646acf084f944a298842",
+      "review_copy_sha256": "5600a02e1a42031a573bdbe6acc05e90ff8d9a0f071d646acf084f944a298842"
+    },
+    {
+      "file": "mod/SurfaceTrail.cs",
+      "recording_tree_sha256": "8bbe5f1e3faa28ff7c4e73ebc3b3d9bdcee7d080fe48617053bca605ea116ed8",
+      "review_copy_sha256": "8bbe5f1e3faa28ff7c4e73ebc3b3d9bdcee7d080fe48617053bca605ea116ed8"
+    },
+    {
+      "file": "mod/SurvivalControl.cs",
+      "recording_tree_sha256": "97c8aa2e26a4ca0b84b4097bacd08fb1c21825c8b772f575bcd8df7eb4ea9e67",
+      "review_copy_sha256": "97c8aa2e26a4ca0b84b4097bacd08fb1c21825c8b772f575bcd8df7eb4ea9e67"
+    },
+    {
+      "file": "mod/SurvivalMath.cs",
+      "recording_tree_sha256": "8592d980377fd311d61dc4054aebeec91f779be3f5e17cdccd71f4f0a7d7c8ed",
+      "review_copy_sha256": "8592d980377fd311d61dc4054aebeec91f779be3f5e17cdccd71f4f0a7d7c8ed"
+    },
+    {
+      "file": "mod/TerrainMap.cs",
+      "recording_tree_sha256": "556682072033a69416cb6606dd3758dc4227f24b30397b24455de072bc07ef52",
+      "review_copy_sha256": "556682072033a69416cb6606dd3758dc4227f24b30397b24455de072bc07ef52"
+    },
+    {
+      "file": "mod/TransitionProof.cs",
+      "recording_tree_sha256": "4f835a33fac62a46683b33daa134a0b64be71a950ed027bdc9eb0843cf7aedc9",
+      "review_copy_sha256": "4f835a33fac62a46683b33daa134a0b64be71a950ed027bdc9eb0843cf7aedc9"
+    },
+    {
+      "file": "mod/VisitedRoute.cs",
+      "recording_tree_sha256": "a147a7f7d10fb9815c60179a8c1008b6791801f4e64b49478825426849777b64",
+      "review_copy_sha256": "a147a7f7d10fb9815c60179a8c1008b6791801f4e64b49478825426849777b64"
+    },
+    {
+      "file": "mod/VisitedSpace.cs",
+      "recording_tree_sha256": "627f033b7f3dd4d56993c6c1aed98123449c2cbab0253e2d549c87a4b05ad8ed",
+      "review_copy_sha256": "627f033b7f3dd4d56993c6c1aed98123449c2cbab0253e2d549c87a4b05ad8ed"
+    },
+    {
+      "file": "mod/WalkingGround.cs",
+      "recording_tree_sha256": "8e1e533d238c6a6b95cd24a01e53cf88ac8e2f3a788a9eff81cc89d2f51eaadc",
+      "review_copy_sha256": "8e1e533d238c6a6b95cd24a01e53cf88ac8e2f3a788a9eff81cc89d2f51eaadc"
+    },
+    {
+      "file": "tools/act.py",
+      "recording_tree_sha256": "f3def8afa9fb464a489ee7b59d395e095864bf192d8d31011b72892a8425c8ab",
+      "review_copy_sha256": "2774cf6829d914ef2bc969ed02f6a43ed2d3ec894ec5e4208ebba42525db1399"
+    },
+    {
+      "file": "tools/actor_feedback.py",
+      "recording_tree_sha256": "a6a6d2b1d97aa74d01833a60b3eced523380f8e6a46f7ec2f838d7715a40a6b8",
+      "review_copy_sha256": "a6a6d2b1d97aa74d01833a60b3eced523380f8e6a46f7ec2f838d7715a40a6b8"
+    },
+    {
+      "file": "tools/actor_frame.py",
+      "recording_tree_sha256": "0a60d1fa0bd89a528637cbfeae4d66db24c58b35e6ebd001cdfef3cda8a50696",
+      "review_copy_sha256": "83378e4cd343eea87efe9b7f3a689980c9287b3b627906d0107745fe81ddb8c0"
+    },
+    {
+      "file": "tools/airborne_step.py",
+      "recording_tree_sha256": "64f44846897169d283579cc86cd055f7439e7f98760d1900fa3acaf0deed20cb",
+      "review_copy_sha256": "64f44846897169d283579cc86cd055f7439e7f98760d1900fa3acaf0deed20cb"
+    },
+    {
+      "file": "tools/capture_device.py",
+      "recording_tree_sha256": "7320c843ab17c0fee3a63cd5bec95607b1dc534ebfc3c0b2c641798b2f578af6",
+      "review_copy_sha256": "7320c843ab17c0fee3a63cd5bec95607b1dc534ebfc3c0b2c641798b2f578af6"
+    },
+    {
+      "file": "tools/capture_pause.py",
+      "recording_tree_sha256": "9d864b9bd623dc3b03edc5c7c896dd71b551453d6aeed715d0bc3460e685295a",
+      "review_copy_sha256": "9d864b9bd623dc3b03edc5c7c896dd71b551453d6aeed715d0bc3460e685295a"
+    },
+    {
+      "file": "tools/eva.py",
+      "recording_tree_sha256": "ac50b2f6b3d05cc66ecede0a922ed52d9bdd61fb2ed5189d9240f6fa75b75f14",
+      "review_copy_sha256": "ac50b2f6b3d05cc66ecede0a922ed52d9bdd61fb2ed5189d9240f6fa75b75f14"
+    },
+    {
+      "file": "tools/explore.py",
+      "recording_tree_sha256": "bd5e8ca7de06b2272e3f6afa547887330170172367879ecfa64710fe9fece912",
+      "review_copy_sha256": "bd5e8ca7de06b2272e3f6afa547887330170172367879ecfa64710fe9fece912"
+    },
+    {
+      "file": "tools/field_guide.py",
+      "recording_tree_sha256": "b7cf0a8b0ebcdb08c726f8c31c558aa70b4e5bee6e25a70481421fc2ec1381e7",
+      "review_copy_sha256": "fafb799ce6ec85aca574dbb71f2e4dbcd4233e254f8ed2db666e5fdbd7c68407"
+    },
+    {
+      "file": "tools/flight.py",
+      "recording_tree_sha256": "ffd039565318ea331817d87707b015250602d1ef1d74e47f68b16e1be4e7406a",
+      "review_copy_sha256": "ffd039565318ea331817d87707b015250602d1ef1d74e47f68b16e1be4e7406a"
+    },
+    {
+      "file": "tools/flow.py",
+      "recording_tree_sha256": "981ecfb4dbea7d5330a39f0f6baa820ca158c89a013a9c73b5e723ab1abb5785",
+      "review_copy_sha256": "981ecfb4dbea7d5330a39f0f6baa820ca158c89a013a9c73b5e723ab1abb5785"
+    },
+    {
+      "file": "tools/ice_drive.py",
+      "recording_tree_sha256": "a356747e3b0cba284ccc298cf885cc6b68769ffee6852900254bdbdc0c9721c7",
+      "review_copy_sha256": "a356747e3b0cba284ccc298cf885cc6b68769ffee6852900254bdbdc0c9721c7"
+    },
+    {
+      "file": "tools/input.cs",
+      "recording_tree_sha256": "2818977139fa7db0384161f2cd8fefc2abbfea2e843a0e0d4fce780890c0fdd4",
+      "review_copy_sha256": "2818977139fa7db0384161f2cd8fefc2abbfea2e843a0e0d4fce780890c0fdd4"
+    },
+    {
+      "file": "tools/interactables.py",
+      "recording_tree_sha256": "f400d0824f8b1f013046b967b919dd96aed3ba7595b27afd6d2fa5352c4f3d2c",
+      "review_copy_sha256": "f400d0824f8b1f013046b967b919dd96aed3ba7595b27afd6d2fa5352c4f3d2c"
+    },
+    {
+      "file": "tools/jump_recording.py",
+      "recording_tree_sha256": "b36c1e852054d7aee27dda213f5d3b2c91fe193548d370caee5816fc3f67e87f",
+      "review_copy_sha256": "b36c1e852054d7aee27dda213f5d3b2c91fe193548d370caee5816fc3f67e87f"
+    },
+    {
+      "file": "tools/known_bodies.py",
+      "recording_tree_sha256": "880435ce668a2e148b5c5c095aaad674100366f6844f156c2b3899ef51b08a0a",
+      "review_copy_sha256": "880435ce668a2e148b5c5c095aaad674100366f6844f156c2b3899ef51b08a0a"
+    },
+    {
+      "file": "tools/master_audio.py",
+      "recording_tree_sha256": "21b916d346942387bf4c1a44ae40d1f0b4cddf0481f4e89a790b81ab4ea8b889",
+      "review_copy_sha256": "21b916d346942387bf4c1a44ae40d1f0b4cddf0481f4e89a790b81ab4ea8b889"
+    },
+    {
+      "file": "tools/picture_guard.py",
+      "recording_tree_sha256": "edf608ab07d0822c6b88a7ba09b5d63bf926325b5745855d2546470b93247b6c",
+      "review_copy_sha256": "edf608ab07d0822c6b88a7ba09b5d63bf926325b5745855d2546470b93247b6c"
+    },
+    {
+      "file": "tools/place_memory.py",
+      "recording_tree_sha256": "8f51ebc5da6773eda0b19e8a1aeacee10e97371b1b15a6802f47db811d73240e",
+      "review_copy_sha256": "8f51ebc5da6773eda0b19e8a1aeacee10e97371b1b15a6802f47db811d73240e"
+    },
+    {
+      "file": "tools/planet_map.py",
+      "recording_tree_sha256": "0262c13e9772825f5fcde062023ca18583879e5849e0acb8d7a888478ac4f173",
+      "review_copy_sha256": "0262c13e9772825f5fcde062023ca18583879e5849e0acb8d7a888478ac4f173"
+    },
+    {
+      "file": "tools/point.py",
+      "recording_tree_sha256": "611c38e804d4c3391eb8f7fffc47a7164f5cc5ed3fcfb094404e8f06e1bcfba1",
+      "review_copy_sha256": "611c38e804d4c3391eb8f7fffc47a7164f5cc5ed3fcfb094404e8f06e1bcfba1"
+    },
+    {
+      "file": "tools/quota_checkpoint.py",
+      "recording_tree_sha256": "1149366bc7527f26aa2ddca059704bd8f28f59e64586b9d6117f0dd5ff4a5e46",
+      "review_copy_sha256": "9d3b829198b7b1a50af359fdecc58f986dcf2cc85e677a1928b602db5ce8fad0"
+    },
+    {
+      "file": "tools/recording_notes.py",
+      "recording_tree_sha256": "9d88d47e7a08d03a234df1f1f0cbda1db034db5cca7c56730b46202039696ca3",
+      "review_copy_sha256": "9d88d47e7a08d03a234df1f1f0cbda1db034db5cca7c56730b46202039696ca3"
+    },
+    {
+      "file": "tools/revisit_memory.py",
+      "recording_tree_sha256": "94e14febbb0090783d6e6efcaba33e7c4ca63b9d1b89c2b33b798188733eaac9",
+      "review_copy_sha256": "94e14febbb0090783d6e6efcaba33e7c4ca63b9d1b89c2b33b798188733eaac9"
+    },
+    {
+      "file": "tools/signalscope.py",
+      "recording_tree_sha256": "bcb4ddbcee6f877532bee1d62032f41f57521abec279c28937f7f5afdc2035e2",
+      "review_copy_sha256": "bcb4ddbcee6f877532bee1d62032f41f57521abec279c28937f7f5afdc2035e2"
+    },
+    {
+      "file": "tools/survival.py",
+      "recording_tree_sha256": "847992c06b88ff6ac7f4b29bf411ac14c6642840539e3f12b529d32e2a6d5792",
+      "review_copy_sha256": "847992c06b88ff6ac7f4b29bf411ac14c6642840539e3f12b529d32e2a6d5792"
+    },
+    {
+      "file": "tools/terrain_map.py",
+      "recording_tree_sha256": "517e151cfb7437842a80c4f9bd901cd2efda14e121f01aea61dd11062ce04dfb",
+      "review_copy_sha256": "517e151cfb7437842a80c4f9bd901cd2efda14e121f01aea61dd11062ce04dfb"
+    },
+    {
+      "file": "tools/trail.py",
+      "recording_tree_sha256": "6120519f183f31f86218bc58b830c176054f9a4b58a9c79184ab6f7cf4937033",
+      "review_copy_sha256": "6120519f183f31f86218bc58b830c176054f9a4b58a9c79184ab6f7cf4937033"
+    },
+    {
+      "file": "tools/visited_space.py",
+      "recording_tree_sha256": "1631c339ce1716ffd4d00de4b95e989d5c14af2523e66dc101c4123a20f29809",
+      "review_copy_sha256": "1631c339ce1716ffd4d00de4b95e989d5c14af2523e66dc101c4123a20f29809"
+    },
+    {
+      "file": "tools/walk.py",
+      "recording_tree_sha256": "83a7307f9dc82b52ec059c6995ca0d94a8ac9d5335df6ac55d99ff3e79db0423",
+      "review_copy_sha256": "83a7307f9dc82b52ec059c6995ca0d94a8ac9d5335df6ac55d99ff3e79db0423"
+    }
+  ]
+}

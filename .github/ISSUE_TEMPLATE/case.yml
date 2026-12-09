@@ -1,0 +1,35 @@
+name: 🎬 实拍案例反馈
+description: 结合具体一拍录像和日志，分享你的发现、复现过程或改前改后对照！
+title: "[实拍] "
+body:
+  - type: input
+    id: case
+    attributes:
+      label: 是哪个案例、片内时间和命令编号？
+      placeholder: "例如：ep06-crater，00:47.026，命令 35"
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: 这一拍出了啥问题，你觉得本来应该怎样？
+      description: 一两句话讲清楚就行；如果暂时只是个猜测，也直接写“猜测：xxx”，完全没问题！
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 你带了哪一种“实锤”依据？
+      options:
+        - 录像或日志定位
+        - 可复现的操作步骤
+        - 改前改后对照（含失败排雷）
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 让其他小伙伴也能跟着复核的线索
+      description: 请贴带片内时间的画面、回执字段、可复现的步骤或原速前后对照，任选一种即可。查过源码也欢迎附上代码位置。自己动手试过的话，写一下版本、起点和试了几次～
+    validations:
+      required: true

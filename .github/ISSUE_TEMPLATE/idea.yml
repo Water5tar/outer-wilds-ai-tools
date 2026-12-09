@@ -1,0 +1,30 @@
+name: 💡 有依据的改进建议
+description: 从一帧实拍、一条日志或一次复现出发，聊聊你想怎么改善她的操作。
+title: "[改进] "
+body:
+  - type: dropdown
+    id: topic
+    attributes:
+      label: 这个点子主要想解决哪个痛点？
+      options:
+        - 低重力走路与喷气手感（别再原地刹停啦）
+        - 飞船飞行与降落（别再 75 米停半空啦）
+        - 动作回执与避障提示（让 AI 知道自己被啥挡了）
+        - AI 看图与决策架构（换个更聪明的手脚抽象）
+        - 其他操作体验
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: 你的点子或方案是什么？
+      description: 不用写代码也没关系！大白话讲清“遇到什么情况 → 希望工具/AI 怎么做 → 为什么这样更丝滑”。
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 哪个现场或实验让你想到这个改法？
+      description: 请贴出案例名与片内时间、命令编号与相关日志，或你自己可复现的起点、输入顺序和实际结果。任选一种即可。
+    validations:
+      required: true

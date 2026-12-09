@@ -1,0 +1,8 @@
+{
+  "filename": "CameraInput-wake.dll",
+  "author": "Local",
+  "name": "Local camera input test",
+  "uniqueName": "Local.CameraInput",
+  "version": "1.0.0",
+  "owmlVersion": "2.16.2"
+}

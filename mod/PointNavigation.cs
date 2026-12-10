@@ -326,6 +326,11 @@ namespace LocalOuterWildsControl
         private SingleInteractionVolume hatchSwitch;
         private bool askedForExit, askedForHatch, crossedHatch;
         private Vector3 cabinExitDirection;
+        private FluidVolume boardingBeam;
+        private OWTriggerVolume cabinEntrance;
+        private Vector3 boardingJets;
+        private float boardStartRange, boardAlignedAt;
+        private bool boardedBeam;
 
         private InteractVolume interaction;
         private bool sawAttachment;
@@ -428,13 +433,24 @@ namespace LocalOuterWildsControl
         {
             var ship=Locator.GetShipTransform();
             if(ship==null || player==null || PlayerState.IsDead() ||
-                (kind==12)!=PlayerState.IsInsideShip() || Vector3.Distance(ship.position,player.transform.position)>12f)
+                (kind==12)!=PlayerState.IsInsideShip() || (kind==12 && Vector3.Distance(ship.position,player.transform.position)>12f))
             {Finish(5,"Start beside the ship hatch");return;}
             if(PlayerState.AtFlightConsole() && !ship.GetComponentInChildren<LandingPadManager>().IsLanded())
             {Finish(5,"Land before leaving the pilot seat");return;}
             var hatch=ship.GetComponentInChildren<HatchController>(true);
             hatchSwitch=hatch==null ? null : Traverse.Create(hatch).Field("_interactVolume").GetValue<SingleInteractionVolume>();
             if(hatchSwitch==null) {Finish(5,"Hatch unavailable");return;}
+            if(kind==13)
+            {
+                var control=ship.GetComponentInChildren<ShipTractorBeamSwitch>(true);
+                boardingBeam=control==null?null:Traverse.Create(control).Field("_beamFluid").GetValue<FluidVolume>();
+                cabinEntrance=Traverse.Create(hatch).Field("_triggerVolume").GetValue<OWTriggerVolume>();
+                if(boardingBeam==null || Vector3.Distance(hatchSwitch.transform.position,player.transform.position)>16f)
+                {Finish(5,"Start beside the ship entrance");return;}
+                booster=player.GetComponent<JetpackThrusterModel>();pack=player.GetComponent<PlayerResources>();
+                boardStartRange=Vector3.Distance(Locator.GetPlayerBody().GetWorldCenterOfMass(),hatchSwitch.transform.position);
+                boardedBeam=false;boardAlignedAt=-1f;
+            }
             cabinAction=kind;cabinStart=Time.time;
             askedForExit=askedForHatch=crossedHatch=false;
             cabinExitDirection=Vector3.zero;
@@ -445,10 +461,10 @@ namespace LocalOuterWildsControl
         private void UpdateCabin()
         {
             if(cabinAction>=15) {UpdateInteraction();return;}
+            if(cabinAction==13) {UpdateBoarding();return;}
             bool leaving=cabinAction==12;
             if(!Application.isFocused || hatchSwitch==null || PlayerState.IsDead() || Time.time-cabinStart>8f)
             {Finish(7,"Hatch route interrupted");return;}
-            if(!leaving && PlayerState.IsInsideShip()) {Finish(3,"Entered cabin");return;}
             if(leaving && !PlayerState.IsInsideShip() && !crossedHatch)
             {crossedHatch=true;cabinCrossTime=Time.time;}
             if(PlayerState.AtFlightConsole())
@@ -495,10 +511,65 @@ namespace LocalOuterWildsControl
             {askedForHatch=true;mailbox.Write(72,2);}
         }
 
+        private void UpdateBoarding()
+        {
+            boardingJets=Vector3.zero;move=Vector2.zero;
+            if(!Application.isFocused || PlayerState.IsDead() || hatchSwitch==null || boardingBeam==null)
+            {Finish(7,"Boarding interrupted");return;}
+            var body=Locator.GetPlayerBody();
+            var ship=Locator.GetShipBody();
+            var pos=body.GetWorldCenterOfMass();
+            var opening=cabinEntrance==null?null:cabinEntrance.GetShape();
+            var entrance=opening==null?hatchSwitch.transform.position:opening.GetWorldSpaceCenter();
+            var toHatch=entrance-pos;
+            var velocity=body.GetVelocity()-ship.GetPointVelocity(pos);
+            var shipUp=ship.transform.up;
+            var across=Vector3.ProjectOnPlane(boardingBeam.transform.position-pos,shipUp);
+            float range=toHatch.magnitude, outward=-Vector3.Dot(velocity,toHatch.normalized);
+            var fluid=body.GetAttachedFluidDetector();
+            var trigger=boardingBeam.GetOWTriggerVolume();
+            bool beamActive=boardingBeam.IsVolumeActive();
+            bool inBeam=beamActive && fluid!=null && trigger!=null && trigger.IsTrackingObject(fluid.gameObject);
+            boardedBeam|=inBeam;
+            bool inside=PlayerState.IsInsideShip();
+            bool lost=ApproachGeometry.BoardingOutOfReach(boardStartRange,range,outward);
+            int stage=inside?4:lost?5:inBeam?3:across.magnitude<1.3f?2:1;
+            mailbox.Write(56,range);mailbox.Write(60,across.magnitude);mailbox.Write(64,outward);
+            mailbox.Write(68,0x42440000 | stage | (boardedBeam?256:0) | (beamActive?512:0) | 1024);
+            if(inside) {Finish(3,"Entered cabin");return;}
+            if(lost || Time.time-cabinStart>8f) {Finish(7,"Boarding out of reach or timed out");return;}
+            if(!Ready()) {faceYawSpeed=facePitchSpeed=0f;return;}
+            up=player.transform.up;
+            Face(hatchSwitch.transform.position-view.transform.position,true,85f);
+            if(!askedForHatch && hatchSwitch.isActiveAndEnabled && hatchSwitch.IsFocused())
+            {askedForHatch=true;mailbox.Write(72,2);}
+            if(inBeam) return;
+            // Approach below the opening first. Let the actual beam lift the player.
+            if(across.magnitude<1.3f && boardAlignedAt<0f) boardAlignedAt=Time.time;
+            bool seekHatch=boardAlignedAt>=0f && Time.time-boardAlignedAt>.55f;
+            if(seekHatch) across=Vector3.ProjectOnPlane(toHatch,shipUp);
+            float lift=Vector3.Dot(toHatch,shipUp)-(seekHatch?.65f:2.2f);
+            bool canJet=PlayerState.IsWearingSuit() && booster!=null && pack!=null && pack.IsJetpackUsable();
+            if(canJet && (!player.IsGrounded() || (lift>1f && across.magnitude<2.5f)))
+            {
+                var detector=body.GetAttachedForceDetector();
+                var gravity=detector==null?Vector3.zero:detector.GetForceAcceleration()-ship.GetPointAcceleration(pos);
+                var demand=ApproachGeometry.BoardingAcceleration(across,lift,shipUp,velocity,gravity);
+                boardingJets=PackInput(demand,booster.GetMaxTranslationalThrust());
+            }
+            else
+            {
+                var stride=Vector3.ClampMagnitude(Vector3.ProjectOnPlane(across*2f-velocity*.55f,up),1f);
+                move=new Vector2(Vector3.Dot(stride,player.transform.right),Vector3.Dot(stride,player.transform.forward));
+            }
+        }
+
         private void StartPath(int kind, float x, float y, float footX, float footY)
         {
             turningView=false;
             cabinAction=0;
+            boardingJets=Vector3.zero;
+            if(kind==13) {mailbox.Write(68,0);mailbox.Write(72,0);}
             usePinned=footX==-1f;
             approachModes=approachMode=0;currentRange=currentSpeed=approachInitial=0;
             ReleaseApproach();

@@ -26,6 +26,9 @@ class WalkingGroundTests(unittest.TestCase):
     def test_plank_and_threshold_seams(self):
         self.check_geometry("seams")
 
+    def test_requested_strafe_survives_gravity_change_at_recorded_stop(self):
+        self.check_geometry("gravity-strafe")
+
     def test_solid_rail_only_protects_floor_up_to_its_face(self):
         self.check_geometry("rail")
 

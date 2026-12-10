@@ -38,3 +38,12 @@
 !/cases/*/steps.jsonl
 !/cases/*/frames.jpg
 !/cases/*/commands.md
+!/cases/autopilot-start/
+!/cases/*/after/
+!/cases/*/after/clip.mp4
+!/cases/*/after/frames.jpg
+!/cases/*/after/commands.md
+!/cases/*/after/steps.jsonl
+!/cases/ep06-rock-landing/after/blocked-clip.mp4
+!/cases/ep06-rock-landing/after/blocked-commands.md
+!/cases/ep06-rock-landing/after/blocked-steps.jsonl

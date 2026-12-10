@@ -25,6 +25,17 @@
 
 > 注：这三段在正片剪辑里都被作者开了 `2 倍速` 快进，各个案例页里还原封不动保留了当时的“血压吐槽”。
 
+## 🎥 修完以后，她现在怎么走？
+
+这次把四处都搬进了测试档，用节目里平时的指令原速录了一遍。三段正片翻车现场和测试档复拍可以直接对照。
+
+| 场面 | 当时 | 现在实机跑出来的样子 |
+|---|---|---|
+| 紫光入口横移 | [正片原速](cases/ep05-boarding/clip.mp4)，`1.45` 秒的横移在 `0.288` 秒被切断 | 同一条横移指令走完了，重力换方向只留一句提醒。[复拍](cases/ep05-boarding/after/clip.mp4) · [命令](cases/ep05-boarding/after/commands.md) · [日志](cases/ep05-boarding/after/steps.jsonl) |
+| 飞船就在头顶 | [正片原速](cases/ep06-crater/clip.mp4)，`11` 米一路漂到 `63` 米 | 背包先消掉侧漂，之后光束接力，一条命令 `4.13` 秒进舱。[复拍](cases/ep06-crater/after/clip.mp4) · [命令](cases/ep06-crater/after/commands.md) · [日志](cases/ep06-crater/after/steps.jsonl) |
+| 岩壁旁停船 | [正片原速](cases/ep06-rock-landing/clip.mp4)，重复进场两次，各约 `20` 秒 | 岩台接地就及时收手，真推不动也会把操纵交回来。[接地复拍](cases/ep06-rock-landing/after/clip.mp4) · [命令](cases/ep06-rock-landing/after/commands.md) · [日志](cases/ep06-rock-landing/after/steps.jsonl) · [受阻复拍和回执](cases/ep06-rock-landing/README.md#修完以后) |
+| 锁了目标还盯半天 | 工具原来等船头转进目标的 `25°` 以内才按巡航键 | 开阔航线直接启程。船头偏着约 `134°`，`0.45` 秒内游戏就接手了。[案例与画面](cases/autopilot-start/README.md) · [复拍](cases/autopilot-start/after/clip.mp4) · [命令](cases/autopilot-start/after/commands.md) · [日志](cases/autopilot-start/after/steps.jsonl) |
+
 ## 💡 我们最想听大家支招的方向
 
 写过游戏、玩过 VLM / Embodied Agent，或者从实拍里看出了门道，都欢迎来支招。提新思路时，请带上让你想到它的那一帧、那条日志，或一组能重做的操作。
@@ -36,7 +47,7 @@
 
 ## 🧰 仓库里目前都造了些啥工具？
 
-仓库里的源码对应 **EP06** 时期的工具箱；EP05 的录像和日志则留作早期版本对比参照。想看更细的文件对齐与裁剪说明可戳 👉 [版本说明](SNAPSHOT.md) ｜ 想直接出主意或提改动可戳 👉 [参与与贡献指南](CONTRIBUTING.md)
+仓库里的源码已更新到上面四段测试档复拍用的版本。原版代码和日志也能按版本回查。[版本说明](SNAPSHOT.md) · [参与与贡献指南](CONTRIBUTING.md)
 
 ### 1. 走路、喷气和开飞船
 
@@ -88,7 +99,7 @@ python tests/run_tests.py
 降落镜校准用到的屏幕几何数据会在编译时从你本机游戏读取并核对数据指纹；如果你装的游戏版本不一致，构建脚本也会老实告诉你哪些资源不兼容。
 
 > ⚠️ **剧透提示 & 复现说明**：  
-> - 三个实拍案例的命令都来自当时真实录播；如果要在游戏内实机复现某一条，需要配齐对应模组、录制状态与同款起始站位。  
+> - 原版案例的命令来自节目原速底片，复拍命令来自隔离测试档。复现时可以对照对应版本、开录画面和起始站位。
 > - **C# 源码里的部分游戏类名可能会剧透后续内容**，还没通关《星际拓荒》的小伙伴请谨慎点开源码文件哦 👀  
 > - 更多源码版本指纹与移植边界可见 [版本说明](SNAPSHOT.md)。
 
@@ -100,4 +111,4 @@ python tests/run_tests.py
 
 本项目自写的工具、模组、测试代码及其使用文档采用 [MIT 许可证](LICENSE)。欢迎修改、分发和商用，分发时请保留版权声明和许可文本。第三方依赖沿用各自的许可。
 
-三个案例中的实拍录像、截图和原声用于对照操作过程，单独作为案例素材提供，不在 MIT 授权范围内。游戏画面、音乐与音效的权利归各自权利人。本项目是玩家制作的非官方工具。[Mobius Digital 同人内容政策](https://www.mobiusdigitalgames.com/fan-content-policy.html)
+案例中的正片实拍、复拍录像、截图和原声用于对照操作过程，单独作为案例素材提供，不在 MIT 授权范围内。游戏画面、音乐与音效的权利归各自权利人。本项目是玩家制作的非官方工具。[Mobius Digital 同人内容政策](https://www.mobiusdigitalgames.com/fan-content-policy.html)

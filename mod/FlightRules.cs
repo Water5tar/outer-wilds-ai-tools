@@ -5,7 +5,7 @@ namespace LocalOuterWildsControl
     // Distances are measured from the outside of the body's envelope, in metres.
     internal static class FlightRules
     {
-        internal const float LaunchHeight=420f, MinimumHeight=300f, MaximumAngle=25f;
+        internal const float LaunchHeight=420f, MinimumHeight=300f;
         internal const int Clear=0, Low=1, Body=2, Sun=3, Terrain=4, Align=5, Lock=6, View=7, Unknown=8;
         internal static bool HighEnough(float clearance,bool inAir)
         {
@@ -20,9 +20,9 @@ namespace LocalOuterWildsControl
             return outward<desired-3f?1:0;
         }
         internal const int Departure=9;
-        internal static bool NeedsDeparture(float margin,float outward,float elevation)
+        internal static bool NeedsDeparture(float margin,float outward,float elevation,bool departureBodyBlocks)
         {
-            return margin>=MinimumHeight && margin<1400f && (elevation<.28f || outward< -12f);
+            return margin>=MinimumHeight && margin<1400f && ((departureBodyBlocks && elevation<.28f) || outward< -12f);
         }
         internal static bool Intersects(float along,float offsetSquared,float length,float radius)
         {
@@ -30,14 +30,19 @@ namespace LocalOuterWildsControl
             float half=(float)Math.Sqrt(Math.Max(0f,radius*radius-offsetSquared));
             return along+half>=0f && along-half<=length;
         }
-        internal static int Decide(bool cockpit,bool valid,bool low,bool lockable,int obstruction,float angle)
+        internal static bool StalledApproach(float relativeSpeed,float requestedSpeed,float dt,ref float elapsed)
+        {
+            elapsed=relativeSpeed<.65f && requestedSpeed>1.5f ? elapsed+dt : 0f;
+            return elapsed>=2f;
+        }
+        internal static int Decide(bool cockpit,bool valid,bool low,bool lockable,int obstruction)
         {
             if (!cockpit) return View;
             if (!valid) return Unknown;
             if (low) return Low;
             if (!lockable) return Lock;
             if (obstruction!=Clear) return obstruction;
-            return angle<=MaximumAngle?Clear:Align;
+            return Clear;
         }
         internal static bool WarnOnApproach(bool landed,bool flying,float closingSpeed)
         {
@@ -55,7 +60,7 @@ namespace LocalOuterWildsControl
                 case Lock: return "先在地图或驾驶舱锁定可自动驾驶的目标，再回驾驶舱看路。";
                 case Departure: return "航线贴近出发星球，先向外爬升并沿星球侧面拉开。";
                 case View: return "先回正驾驶视角，看清目标和航线。";
-                case Clear: return "航线净空，船头已对准目标。";
+                case Clear: return "到锁定目标的航线净空，可以启动巡航。";
                 default: return "航线读数尚未就绪，请看驾驶舱后再试。";
             }
         }

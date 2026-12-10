@@ -496,6 +496,7 @@ class InProcessPoint:
         self.kind = kind
         self.jump_pid = None
         self.approach_reading = None
+        self.boarding_reading = None
         self.landing_reading = None
         self.sequence = None
         self.continuation = False
@@ -575,6 +576,9 @@ class InProcessPoint:
                 status = (phase, detour, ms, waypoints)
                 if status != previous:
                     fields = {}
+                    if self.action == "board-ship" and phase >= 3:
+                        from point import boarding_reading
+                        fields = self.boarding_reading = boarding_reading(channel,phase)
                     if self.action in ("reach","again","land") and phase >= 3:
                         from point import approach_reading
                         fields = self.approach_reading = approach_reading(channel,phase)
@@ -1341,7 +1345,7 @@ def _one_interval(
     if freeze_data.get("step_limited"):
         # A navigation task interrupted by this freeze has not arrived at its target.
         selected_jump = isinstance(inproc, InProcessPoint) and inproc.action in ("jump", "assess")
-        if not selected_jump and cmd_rc == 0 and not cmd_stderr and not cmd_stdout.lstrip().startswith(('{', '已离开近地层')):
+        if not selected_jump and cmd_rc == 0 and not cmd_stderr and not cmd_stdout.lstrip().startswith(('{', '已离开近地层', '原生自动驾驶已接手')):
             cmd_rc, cmd_stdout = 0, "本步已冻结。看当前画面再决定下一步。"
             if open_terrain and not freeze_data.get("walking_stop") and not freeze_data.get("observation_flags"):
                 cmd_stdout = "周围地形未通过长步检查，已按普通步时限收步。看清下一段平缓通路后再接着走。"
@@ -1407,6 +1411,8 @@ def _one_interval(
         result["landing_reading"] = inproc.landing_reading
     if isinstance(inproc, InProcessPoint) and inproc.approach_reading is not None:
         result["靠近目标"] = inproc.approach_reading
+    if isinstance(inproc, InProcessPoint) and inproc.boarding_reading:
+        result["登船"] = inproc.boarding_reading
     if isinstance(inproc, InProcessPoint) and inproc.action == "look":
         from point import look_motion_note
         note = look_motion_note(freeze_data.get("survival") or {})
@@ -1488,6 +1494,8 @@ def _one_interval(
     if isinstance(inproc, InProcessSignalscope) and cmd_stdout:
         result["信号镜"] = signalscope.actor_reading(json.loads(cmd_stdout))
     notice = flight.route_warning(game_pid, int(resume_data["ms"]))
+    if not cmd_rc and "原生自动驾驶已接手。" in cmd_stdout.splitlines():
+        result["自动驾驶"]="原生自动驾驶已接手。"
     if notice or (cmd_stdout.startswith("已离开近地层") and not cmd_rc):
         result.setdefault("observation", {"signals": [], "new": False})["signals"].append(notice or cmd_stdout)
     return command_result(cmd_rc, result)

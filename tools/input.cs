@@ -204,11 +204,11 @@ internal static class OuterWildsInput
         }
     }
 
-    private sealed class RouteReading
+    internal sealed class RouteReading
     {
         internal bool cockpit, flying, ceiling;
         internal int reason,stroke;
-        internal float height,outward,upAlignment;
+        internal float height,outward,upAlignment,angle;
         internal string message;
     }
 
@@ -227,7 +227,7 @@ internal static class OuterWildsInput
                 CheckFocus();CheckStep();
                 int frame=box.ReadInt32(8);
                 if(frame!=previous && frame==box.ReadInt32(56)){
-                    var r=new RouteReading { reason=box.ReadInt32(12),height=box.ReadSingle(16),
+                    var r=new RouteReading { reason=box.ReadInt32(12),height=box.ReadSingle(16),angle=box.ReadSingle(20),
                         flying=box.ReadInt32(32)!=0,ceiling=box.ReadInt32(36)!=0,
                         cockpit=box.ReadInt32(52)!=0,stroke=box.ReadInt32(60),
                         outward=box.ReadSingle(288),upAlignment=box.ReadSingle(292) };
@@ -251,23 +251,48 @@ internal static class OuterWildsInput
     {
         if(!cockpitOnly)throw new InvalidOperationException("先在驾驶座锁定目标。");
         var timer=Stopwatch.StartNew();
-        bool pressed=false;
-        while(timer.Elapsed.TotalSeconds<30)
+        DriveCruise(delegate {return ReadRoute(false);},delegate {RunMove("X",150,0,0);},
+            RequestAlignment,delegate {return timer.ElapsedMilliseconds;});
+    }
+
+    private static void RequestAlignment()
+    {
+        using(var map=MemoryMappedFile.OpenExisting("Local\\CodexOuterWildsRoute"))
+        using(var box=map.CreateViewAccessor())
+            box.Write(296,DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()+250L);
+    }
+
+    internal static void DriveCruise(Func<RouteReading> read,Action engage,Action align,Func<long> clock)
+    {
+        long pressedAt=-1, lastTurn=0;
+        float bestAngle=181f;
+        while(clock()<30000)
         {
-            var r=ReadRoute(false);
+            var r=read();
             if(!r.cockpit)throw new InvalidOperationException("请回驾驶座。");
             if(r.flying){Console.WriteLine("原生自动驾驶已接手。");return;}
             if(r.reason!=0 && r.reason!=5 && r.reason!=9)throw new InvalidOperationException(r.message);
-            if(pressed)continue;
-            if(r.reason==0)
+            long now=clock();
+            if(pressedAt>=0)
             {
-                RunMove("X",150,0,0);
-                pressed=true;
+                if(now-pressedAt>=1200)
+                    throw new InvalidOperationException("已按巡航键，飞船还没接手，请看驾驶舱提示。");
                 continue;
             }
-            using(var map=MemoryMappedFile.OpenExisting("Local\\CodexOuterWildsRoute"))
-            using(var box=map.CreateViewAccessor())
-                box.Write(296,DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()+250L);
+            if(r.reason==0)
+            {
+                engage();
+                pressedAt=clock();
+                continue;
+            }
+            if(r.reason==5)
+            {
+                if(r.angle<bestAngle-1f) {bestAngle=r.angle;lastTurn=now;}
+                if(now-lastTurn>=2200)
+                    throw new InvalidOperationException("船头没有继续转向，距离标记还有 "+r.angle.ToString("F0")+" 度。");
+            }
+            else {bestAngle=181f;lastTurn=now;}
+            align();
         }
         throw new InvalidOperationException("原生自动驾驶尚未接管，请核对目标和仪表。");
     }

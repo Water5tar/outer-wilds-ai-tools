@@ -267,7 +267,13 @@ namespace LocalOuterWildsControl
             mailbox.Write(64,approachInitial);
             mailbox.Write(68,approachMode);
             mailbox.Write(72,reason);
-            mailbox.Write(76,approachModes);
+            int flags=approachModes;
+            if(approachingShip && pointPilot!=null)
+            {
+                mailbox.Write(44,pointPilot.ParkingRange);
+                flags|=256 | (pointPilot.GearIsLanded?512:0);
+            }
+            mailbox.Write(76,flags);
         }
 
         private void ReleaseApproach()
@@ -288,6 +294,11 @@ namespace LocalOuterWildsControl
         private static void ReadApproachJets(ref Vector3 __result)
         {
             var nav=instance;
+            if(nav!=null && nav.cabinAction==13 && nav.walking && nav.Ready() && !CapturePause.IsFrozen)
+            {
+                if(__result.sqrMagnitude<.001f) __result=nav.boardingJets;
+                return;
+            }
             if(nav!=null && nav.approaching && nav.Ready() && !CapturePause.IsFrozen)
             {
                 if(__result.sqrMagnitude>.001f) {nav.ApproachEnd(6,6);return;}

@@ -255,6 +255,26 @@ namespace LocalOuterWildsControl
                 nav.blockedSince=-1;
                 Check(nav.ClearPackPath(p,Vector3.forward*4,Vector3.forward,12,goal,3).y>1,"open overhead");
             }
+            else if(args[0]=="boarding")
+            {
+                Check(!ApproachGeometry.BoardingOutOfReach(11,13,3),"allow normal movement at the entrance");
+                Check(!ApproachGeometry.BoardingOutOfReach(11,17,-4),"allow a closing ship");
+                Check(ApproachGeometry.BoardingOutOfReach(11,17,6),"release while separating");
+                Check(ApproachGeometry.BoardingOutOfReach(11,35,6),"release before the observed 63 metres");
+                foreach(float gravity in new[]{0f,7f,12f})
+                {
+                    var p=new Vector3(4f,-4f,0f);
+                    var v=new Vector3(3f,-2f,0f);
+                    var g=Vector3.down*gravity;
+                    for(int tick=0;tick<180;tick++)
+                    {
+                        var demand=ApproachGeometry.BoardingAcceleration(Vector3.left*p.x,-p.y,Vector3.up,v,g);
+                        v+=(Vector3.ClampMagnitude(demand,24f)+g)/60f;
+                        p+=v/60f;
+                    }
+                    Check(p.magnitude<.8f,"brake sideways drift and reach entrance "+gravity);
+                }
+            }
             else if(args[0]=="ruins")
             {
                 Check(nav.PlanClimb(Vector3.zero,new Vector3(0,2.4f,7.5f),false),"ordinary gravity stairs");

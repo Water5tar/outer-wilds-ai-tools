@@ -1,6 +1,6 @@
 {
-  "version": "EP06 / 2026-12-09",
-  "reference_mod_sha256": "09a83c815866e32f6b10508126c8b60645c3de9831d923ee8d8789b8bb323bac",
+  "version": "EP06 live retest / 2026-12-10",
+  "reference_mod_sha256": "ed2f6febe5a9cdd7fa51fc5ba7bac7af8ef82ddaf303923b977296e26e93e168",
   "source_files": [
     {
       "file": "mod/AirMotion.cs",
@@ -9,13 +9,13 @@
     },
     {
       "file": "mod/Approach.cs",
-      "recording_tree_sha256": "b8aad72d28760460dfd67a7cba1db581800cee370166fd126c6c9a61ff667ddd",
-      "review_copy_sha256": "b8aad72d28760460dfd67a7cba1db581800cee370166fd126c6c9a61ff667ddd"
+      "recording_tree_sha256": "2896f26f8e732a709aeed320bad66f00ae42c5f652e862ffe58b6e7d46e182cc",
+      "review_copy_sha256": "2896f26f8e732a709aeed320bad66f00ae42c5f652e862ffe58b6e7d46e182cc"
     },
     {
       "file": "mod/ApproachGeometry.cs",
-      "recording_tree_sha256": "a86254013cc393b92ffd050f6c63f3c1d2faaf0f0adbc2865aec8107f6567fea",
-      "review_copy_sha256": "a86254013cc393b92ffd050f6c63f3c1d2faaf0f0adbc2865aec8107f6567fea"
+      "recording_tree_sha256": "19e4f613591f57a9f830e875bcd65c91000b96f1ac6267060ebf90ece32d43e1",
+      "review_copy_sha256": "19e4f613591f57a9f830e875bcd65c91000b96f1ac6267060ebf90ece32d43e1"
     },
     {
       "file": "mod/ApproachTerrain.cs",
@@ -49,13 +49,13 @@
     },
     {
       "file": "mod/FlightRules.cs",
-      "recording_tree_sha256": "80270fcabe3fa1f90922e539856463e08bfd7b5a2d311c6bb8f586cfd9188549",
-      "review_copy_sha256": "80270fcabe3fa1f90922e539856463e08bfd7b5a2d311c6bb8f586cfd9188549"
+      "recording_tree_sha256": "22e764fdc30001afb683161661db5f3fb1c3db059e2a535a64550e5fadb7bdd2",
+      "review_copy_sha256": "22e764fdc30001afb683161661db5f3fb1c3db059e2a535a64550e5fadb7bdd2"
     },
     {
       "file": "mod/FlightSafety.cs",
-      "recording_tree_sha256": "a4cb9dc92f2e65a0ca28debe625f73a9a6de95d4470faa414a7cbf58999de636",
-      "review_copy_sha256": "a4cb9dc92f2e65a0ca28debe625f73a9a6de95d4470faa414a7cbf58999de636"
+      "recording_tree_sha256": "8ca87b9f8112eff61cf8018d074983cc43506753e2d0b042855338d06b40b3dd",
+      "review_copy_sha256": "8ca87b9f8112eff61cf8018d074983cc43506753e2d0b042855338d06b40b3dd"
     },
     {
       "file": "mod/FootingSurvey.cs",
@@ -84,8 +84,8 @@
     },
     {
       "file": "mod/LocalFlight.cs",
-      "recording_tree_sha256": "c15d6aa3e524b0509aa0bc235bbd0110c05aea3beed8d6dcdcbd44ea6031998c",
-      "review_copy_sha256": "c15d6aa3e524b0509aa0bc235bbd0110c05aea3beed8d6dcdcbd44ea6031998c"
+      "recording_tree_sha256": "7ef9e920686c9b556ca55833a2984856b51face2985c6f14145bb1c5249135ff",
+      "review_copy_sha256": "7ef9e920686c9b556ca55833a2984856b51face2985c6f14145bb1c5249135ff"
     },
     {
       "file": "mod/MasterAudioCapture.cs",
@@ -129,8 +129,8 @@
     },
     {
       "file": "mod/PointNavigation.cs",
-      "recording_tree_sha256": "815a0bd07c968c33bb3bfaa78185c46e7895d115e3fb348971fec83cccf78f45",
-      "review_copy_sha256": "815a0bd07c968c33bb3bfaa78185c46e7895d115e3fb348971fec83cccf78f45"
+      "recording_tree_sha256": "271292a180782e78c3210c61d3adf9867bff88aeab6b2f0348cb1c90dd12167a",
+      "review_copy_sha256": "271292a180782e78c3210c61d3adf9867bff88aeab6b2f0348cb1c90dd12167a"
     },
     {
       "file": "mod/ScoutBindings.cs",
@@ -139,8 +139,8 @@
     },
     {
       "file": "mod/SelectedFlight.cs",
-      "recording_tree_sha256": "f1343b022f58258be7a885ac47faf1ab5fcbdb2dc1b4b00d066c97ef185e890c",
-      "review_copy_sha256": "f1343b022f58258be7a885ac47faf1ab5fcbdb2dc1b4b00d066c97ef185e890c"
+      "recording_tree_sha256": "af10adc7c6d2eda38f0018c34b3db366c95a4df0fd83bcea271d154f226af495",
+      "review_copy_sha256": "af10adc7c6d2eda38f0018c34b3db366c95a4df0fd83bcea271d154f226af495"
     },
     {
       "file": "mod/ShipAltitudeHold.cs",
@@ -199,18 +199,18 @@
     },
     {
       "file": "mod/WalkingGround.cs",
-      "recording_tree_sha256": "8e1e533d238c6a6b95cd24a01e53cf88ac8e2f3a788a9eff81cc89d2f51eaadc",
-      "review_copy_sha256": "8e1e533d238c6a6b95cd24a01e53cf88ac8e2f3a788a9eff81cc89d2f51eaadc"
+      "recording_tree_sha256": "3852d8c7ab18139b491930aa8ad0447fdfc3780c2273302951de5f46e7d9d477",
+      "review_copy_sha256": "3852d8c7ab18139b491930aa8ad0447fdfc3780c2273302951de5f46e7d9d477"
     },
     {
       "file": "tools/act.py",
-      "recording_tree_sha256": "f3def8afa9fb464a489ee7b59d395e095864bf192d8d31011b72892a8425c8ab",
-      "review_copy_sha256": "2774cf6829d914ef2bc969ed02f6a43ed2d3ec894ec5e4208ebba42525db1399"
+      "recording_tree_sha256": "e1ff4993abca3c5a48720ccca8dbed7c4067b32e8d1527bf193ac1c0658a901c",
+      "review_copy_sha256": "c1d537efc256d035b1dec7e50486725f2f2505ace3b48f7bcfa4dc945819b0b5"
     },
     {
       "file": "tools/actor_feedback.py",
-      "recording_tree_sha256": "a6a6d2b1d97aa74d01833a60b3eced523380f8e6a46f7ec2f838d7715a40a6b8",
-      "review_copy_sha256": "a6a6d2b1d97aa74d01833a60b3eced523380f8e6a46f7ec2f838d7715a40a6b8"
+      "recording_tree_sha256": "e6495dfc0ffdd3061ddd4fd2d11cf5a33342fb8eeb89ce13652422edf27e293c",
+      "review_copy_sha256": "e6495dfc0ffdd3061ddd4fd2d11cf5a33342fb8eeb89ce13652422edf27e293c"
     },
     {
       "file": "tools/actor_frame.py",
@@ -264,8 +264,8 @@
     },
     {
       "file": "tools/input.cs",
-      "recording_tree_sha256": "2818977139fa7db0384161f2cd8fefc2abbfea2e843a0e0d4fce780890c0fdd4",
-      "review_copy_sha256": "2818977139fa7db0384161f2cd8fefc2abbfea2e843a0e0d4fce780890c0fdd4"
+      "recording_tree_sha256": "88f2ace7c9a5a3a3dcb38d6f77c5a41365e6902abc605705535b258428c9ad4b",
+      "review_copy_sha256": "88f2ace7c9a5a3a3dcb38d6f77c5a41365e6902abc605705535b258428c9ad4b"
     },
     {
       "file": "tools/interactables.py",
@@ -304,8 +304,8 @@
     },
     {
       "file": "tools/point.py",
-      "recording_tree_sha256": "611c38e804d4c3391eb8f7fffc47a7164f5cc5ed3fcfb094404e8f06e1bcfba1",
-      "review_copy_sha256": "611c38e804d4c3391eb8f7fffc47a7164f5cc5ed3fcfb094404e8f06e1bcfba1"
+      "recording_tree_sha256": "304fcb527ad68ec91b6d9a334226977849c45eab121699f04e8e59d9eef6d558",
+      "review_copy_sha256": "304fcb527ad68ec91b6d9a334226977849c45eab121699f04e8e59d9eef6d558"
     },
     {
       "file": "tools/quota_checkpoint.py",

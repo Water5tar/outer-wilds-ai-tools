@@ -46,6 +46,17 @@ class FlightSafetyTests(unittest.TestCase):
     def test_cruise_first_clears_a_low_departure_across_the_limb(self):
         self.verify("departure")
 
+    def test_rock_approach_distinguishes_stall_from_braking(self):
+        self.verify("wedged")
+
+    def test_cruise_reacts_to_first_clear_reading_and_confirms_only_once(self):
+        root=Path(__file__).resolve().parent
+        csc=Path(os.environ["WINDIR"])/"Microsoft.NET/Framework64/v4.0.30319/csc.exe"
+        fixture=Path(self.tmp.name)/"StartCruise.exe"
+        subprocess.run([csc,"/nologo","/unsafe","/main:CruiseStartFixture","/out:"+str(fixture),
+                        root/"input.cs",root/"test-fixtures/CruiseStartFixture.cs"],check=True)
+        subprocess.run([fixture],check=True,timeout=10)
+
     def test_planet_and_sun_occlude_segment(self):
         self.verify('blocked')
 
@@ -127,7 +138,7 @@ class SilentFlightTests(unittest.TestCase):
                 with self.subTest(reason=reason, age=age):
                     page = (self.folder / f'{reason}-{age}.bin').read_bytes()
                     size, = struct.unpack_from('<i', page, 72)  # input.exe reads the current route here.
-                    current = message if age == 0 else '航线净空，船头已对准目标。'
+                    current = message if age == 0 else '到锁定目标的航线净空，可以启动巡航。'
                     self.assertEqual(page[76:76 + size].decode('utf8'), current)
                     self.assertEqual(struct.unpack_from('<i', page, 48)[0], reason if age == 0 else 0)
                     stamp, = struct.unpack_from('<q', page, 304)

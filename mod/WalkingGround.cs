@@ -14,7 +14,7 @@ namespace LocalOuterWildsControl
         private static readonly System.Reflection.FieldInfo controllerBody = typeof(PlayerCharacterController)
             .GetField("_bodyCollider",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
         internal static int SupportChanges { get; private set; }
-        private static float upSince, lastGrounded, changedUntil = -1f, gentleUntil, progressSince, settlingUntil = -1f;
+        private static float upSince, lastGrounded, progressSince, settlingUntil = -1f;
         private static bool tracking;
         private static int stoppedFrame = -1;
         private static Vector2 stoppedAxes;
@@ -121,10 +121,10 @@ namespace LocalOuterWildsControl
                                  : TurnedDown(before,up) || TurnedDown(beforeBody,p.transform.up);
             if (fresh || changed || frame != groundFrame || now-upSince > 0.6f)
             {
-                if (fresh) changedUntil = gentleUntil = settlingUntil = -1f;
+                if (fresh) settlingUntil = -1f;
                 if (changed)
                 {
-                    if (now>settlingUntil) { changedUntil=now+1f; SupportChanges++; }
+                    if (now>settlingUntil) SupportChanges++;
                     settlingUntil=now+0.55f;
                 }
                 if (frame != groundFrame || fresh || changed) tracking=false;
@@ -422,17 +422,10 @@ namespace LocalOuterWildsControl
             var p = Locator.GetPlayerController();
             if (p == null) { tracking=false; return axes; }
             if (!p.IsGrounded() || LiftRequested())
-            { tracking=false; changedUntil=-1f; return axes; }
+            { tracking=false; return axes; }
             if (stoppedFrame==Time.frameCount && Vector2.Dot(stoppedAxes,axes.normalized)>0.9f)
                 return Vector2.zero;
             SampleSupport(p);
-            if (changedUntil >= Time.time)
-            {
-                changedUntil = -1f;
-                gentleUntil = Time.time+0.55f;
-                return Stop(NewDown,axes);
-            }
-
             var t = p.transform;
             avatar = t;
             var feet = Feet(p);
@@ -441,7 +434,6 @@ namespace LocalOuterWildsControl
             Dimensions(p,out radius,out height);
             if (!BodyClear(t,feet,t.up,heading*0.34f,radius,height,OWLayerMask.physicalMask)
                 || NoProgress(feet,heading,axes.magnitude)) return Stop(Obstacle,axes);
-            if (Time.time < gentleUntil) axes *= 0.45f;
             // An open hatch is an intentional way out of the cabin.
             if (PlayerState.IsInsideShip() || allowDrop) return axes;
             var local = p.GetRelativeGroundVelocity();

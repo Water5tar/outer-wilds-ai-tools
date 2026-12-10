@@ -34,6 +34,28 @@ class VisibleApproachTests(unittest.TestCase):
     def test_crystal_corner_and_inverted_route(self):
         subprocess.run([self.fixture, "crystal"], check=True, timeout=10)
 
+    def test_boarding_distance_and_actor_receipt(self):
+        import actor_feedback
+        subprocess.run([self.fixture,"boarding"],check=True,timeout=10)
+        page=bytearray(80)
+        struct.pack_into("<fffi",page,56,17.,3.,6.,0x42440005)
+        reading=point.boarding_reading(page,7)
+        self.assertFalse(reading["进过光束"])
+        self.assertEqual(actor_feedback.feedback({"登船":reading})["登船"]["距舱门_米"],17.)
+        struct.pack_into("<i",page,68,0x42440104)
+        self.assertEqual(point.boarding_reading(page,3)["结果"],"已进舱")
+
+    def test_landing_uses_same_mark_at_both_ends_and_preserves_parking_range(self):
+        page=bytearray(80)
+        struct.pack_into("<f",page,44,27.)
+        struct.pack_into("<fffiii",page,56,40.,0.,42.29,5,5,256 | 32)
+        reading=point.approach_reading(page,7)
+        self.assertEqual((reading["本次靠近_米"],reading["离停车点_米"]),(2.29,27.))
+        self.assertFalse(reading["起落架已落稳"])
+        self.assertIn("未能明显靠近",reading["结果"])
+        struct.pack_into("<i",page,72,19)
+        self.assertIn("推不动",point.approach_reading(page,7)["结果"])
+
     def test_clear_floor_uses_the_clicked_point(self):
         subprocess.run([self.fixture,"footing"],check=True,timeout=10)
 

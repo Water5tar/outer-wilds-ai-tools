@@ -4,6 +4,16 @@ namespace LocalOuterWildsControl
 {
     internal static class ApproachGeometry
     {
+        internal static bool BoardingOutOfReach(float initial,float range,float outward)
+        {
+            return range>Mathf.Max(16f,initial+4f) && outward>2f;
+        }
+        internal static Vector3 BoardingAcceleration(Vector3 across,float lift,Vector3 shipUp,Vector3 velocity,Vector3 gravity)
+        {
+            var target=across+shipUp*(across.magnitude>2.5f?Mathf.Min(0f,lift):lift);
+            var desired=Vector3.ClampMagnitude(target*1.7f,5f);
+            return (desired-velocity)*2.7f-gravity;
+        }
         internal static bool ShortHopFits(float span,float rise)
         {
             return span<=1.8f && rise<=.48f && rise>=-.55f;

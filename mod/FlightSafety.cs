@@ -16,6 +16,7 @@ namespace LocalOuterWildsControl
         private MemoryMappedViewAccessor routeBox;
         private OWRigidbody routeShip;
         private Autopilot routePilot;
+        private ReferenceFrame cruiseLock;
         private readonly RaycastHit[] routeHits=new RaycastHit[64];
         private int routeFrame,side,routeReason,lastWarningReason;
         private float groundMargin,aimAngle,nextSurvey;
@@ -47,7 +48,7 @@ namespace LocalOuterWildsControl
             var f=instance;
             if(f==null || Locator.GetShipBody()==null || __instance.GetComponentInParent<OWRigidbody>()!=Locator.GetShipBody()) return true;
             int reason=f.SurveyRoute(__0,false);
-            if(reason==FlightRules.Clear)return true;
+            if(reason==FlightRules.Clear){f.cruiseLock=__0;return true;}
             f.WarnRoute(reason);
             __result=false;
             return false;
@@ -157,7 +158,7 @@ namespace LocalOuterWildsControl
             approachObstacle=obstacle;
             if(!flying && nearest!=null && nearest!=targetBody && target!=null && target.GetAllowAutopilot() &&
                !low && !inAtmosphere && !overheadBlocked && (obstacle==FlightRules.Clear || (obstacle==FlightRules.Body && blockingBody==nearest)) &&
-               FlightRules.NeedsDeparture(groundMargin,outward,Vector3.Dot(dir,radial)))
+               FlightRules.NeedsDeparture(groundMargin,outward,Vector3.Dot(dir,radial),blockingBody==nearest))
             {
                 // Keep the launch body below the ship while moving round its limb.
                 var tangent=Vector3.ProjectOnPlane(dir,radial);
@@ -168,7 +169,7 @@ namespace LocalOuterWildsControl
                 return FlightRules.Departure;
             }
             return FlightRules.Decide(true,bodies>0 && routePilot!=null,low || inAtmosphere,
-                target!=null && target.GetAllowAutopilot(),obstacle,flying?0f:aimAngle);
+                target!=null && target.GetAllowAutopilot(),obstacle);
         }
         private void PublishRoute()
         {

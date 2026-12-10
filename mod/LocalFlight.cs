@@ -158,7 +158,8 @@ namespace LocalOuterWildsControl
         {
             demand=Vector3.zero;
             bool aligning=(routeReason==FlightRules.Align || routeReason==FlightRules.Departure) && RequestedAlignment;
-            var target=aligning?Locator.GetReferenceFrame(true):destinations.NamedLock;
+            var locked=Locator.GetReferenceFrame(true);
+            var target=aligning || (locked!=null && locked==cruiseLock)?locked:destinations.NamedLock;
             var body=Locator.GetShipBody();
             if (target==null || body==null) return false;
             if (cruiseShip!=body)

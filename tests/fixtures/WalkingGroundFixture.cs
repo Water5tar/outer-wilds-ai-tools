@@ -207,6 +207,18 @@ namespace LocalOuterWildsControl
                             throw new Exception("gravity boundary "+g);
                     }
                     break;
+                case "gravity-strafe":
+                    Locator.body.forces=new ForceDetector {field=Vector3.down*10f};
+                    for(int i=0;i<87;i++)
+                    {
+                        if(i==17) Locator.body.forces.field=Vector3.left*10f;
+                        Time.frameCount++;Time.time+=1f/60;
+                        Locator.player.transform.position+=Vector3.right*.04f;
+                        var axes=WalkingGround.Guard(Vector2.right);
+                        if(axes!=Vector2.right) throw new Exception("strafe clipped on frame "+i);
+                    }
+                    if(WalkingGround.SupportChanges!=1) throw new Exception("missing gravity change");
+                    break;
                 case "seams":
                     foreach (float width in new[]{.05f,.10f,.15f})
                         foreach (float angle in new[]{0f,45f,90f})

@@ -15,6 +15,9 @@ namespace LocalOuterWildsControl
         private readonly Vector3[] supports=new Vector3[3];
         private bool movedLandingSite, liftingClear;
         private float pointRange, pointSpeed, pointStart, flightTime, steadyTime;
+        private float markRange, stalledTime, escapeUntil;
+        private Vector3 escapeLocal;
+        private bool triedEscape;
         private RulesetDetector flightRules;
         private Vector3 velocityTrim;
         private bool takingOff,selectedPlanet;
@@ -23,6 +26,8 @@ namespace LocalOuterWildsControl
         private float avoidUntil;
         private int pointResult;
         internal bool SelectedLanding { get { return landingRequested; } }
+        internal bool GearIsLanded { get { return gear!=null && gear.IsLanded(); } }
+        internal float ParkingRange { get { return pointRange; } }
 
         internal bool SelectVisible(RaycastHit mark,bool land,bool again)
         {
@@ -75,7 +80,9 @@ namespace LocalOuterWildsControl
             if(stockPilot!=null && stockPilot.IsMatchingVelocity()) stockPilot.StopMatchVelocity();
             if(HeightEnabled) SetHeightState(HeightOff);
             planetLanding=false;active=selectedFlight=true;descending=false;
-            pointResult=0; pointRange=pointStart=Vector3.Distance(ship.GetWorldCenterOfMass(),loc);
+            pointResult=0; markRange=pointRange=pointStart=Vector3.Distance(ship.GetWorldCenterOfMass(),loc);
+            pointSpeed=(ship.GetVelocity()-reference.GetPointVelocity(ship.GetWorldCenterOfMass())).magnitude;
+            stalledTime=escapeUntil=0f;triedEscape=false;
             began=Time.unscaledTime; flightTime=steadyTime=avoidUntil=0;velocityTrim=Vector3.zero;
             translation=rotation=Vector3.zero;Change(Brake);return true;
         }
@@ -209,7 +216,7 @@ namespace LocalOuterWildsControl
 
         internal void SelectedReading(out float remaining,out float speed,out float initial,out int result,out bool running)
         {
-            remaining=pointRange;speed=pointSpeed;initial=pointStart;
+            remaining=markRange;speed=pointSpeed;initial=pointStart;
             running=active && selectedFlight;
             result=pointResult==0 && !running && phase!=Landed ? 6 : pointResult;
         }
@@ -263,6 +270,7 @@ namespace LocalOuterWildsControl
             if(flightMark==null || reference==null) {pointResult=2;Stop(Observe);return;}
             float dt=Time.fixedDeltaTime;flightTime+=dt;
             var pos=ship.GetWorldCenterOfMass();
+            markRange=Vector3.Distance(pos,flightMark.TransformPoint(markLocal));
             var aim=flightMark.TransformPoint(markLocal+landingOffsetLocal);
             var normal=flightMark.TransformDirection(normalLocal);
             var up=UpAt(pos,normal);
@@ -300,7 +308,36 @@ namespace LocalOuterWildsControl
             var vertical=descending ? -ApproachGeometry.LandingSink(altitudeNow) :
                 Mathf.Clamp(dy*.85f,-Mathf.Min(18f,approachLimit*.76f),Mathf.Min(26f,approachLimit));
             desired+=up*vertical;
+            float requestedSpeed=desired.magnitude;
             desired=ClearFlightPath(pos,desired,velocity,up,budget,flat);
+            // A ship held against rock can request thrust indefinitely without moving.
+            // Measure speed in the target body's frame, including its rotation.
+            if(landingRequested && !descending && !liftingClear && !gear.IsLanded() && pointRange>5f)
+            {
+                if(flightTime<escapeUntil)
+                {
+                    var side=reference.transform.TransformDirection(escapeLocal);
+                    desired=HullClearance(pos,side,5f)>=3f ? side*4f : Vector3.zero;
+                }
+                else
+                {
+                    if(FlightRules.StalledApproach(pointSpeed,requestedSpeed,dt,ref stalledTime))
+                    {
+                        var right=Vector3.Cross(up,delta).normalized;
+                        if(right.sqrMagnitude<.5f) right=Vector3.ProjectOnPlane(hull.right,up).normalized;
+                        float leftRoom=HullClearance(pos,-right,12f), rightRoom=HullClearance(pos,right,12f);
+                        if(triedEscape || Mathf.Max(leftRoom,rightRoom)<5f)
+                        {
+                            pointResult=19;Stop(Observe);BeginAltitudeHold();return;
+                        }
+                        var side=rightRoom>=leftRoom ? right : -right;
+                        escapeLocal=reference.transform.InverseTransformDirection(side);
+                        triedEscape=true;escapeUntil=flightTime+1.5f;stalledTime=0f;
+                        desired=side*4f;
+                    }
+                }
+            }
+            else stalledTime=0f;
             var gravity=forces.GetForceAcceleration()-reference.GetPointAcceleration(pos)-2f*Vector3.Cross(reference.GetAngularVelocity(),velocity);
             // Stock input is scaled by the local ruleset. Use that available thrust
             // for braking too, and trim sustained drift near the selected patch.

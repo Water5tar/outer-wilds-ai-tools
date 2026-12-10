@@ -28,6 +28,10 @@ def feedback(payload):
         result["信号镜"] = payload["信号镜"]
     if payload.get("靠近目标"):
         result["靠近目标"] = payload["靠近目标"]
+    if payload.get("登船"):
+        result["登船"] = payload["登船"]
+    if payload.get("自动驾驶"):
+        result["自动驾驶"] = payload["自动驾驶"]
     revisit = payload.get("revisit_memory", {})
     if revisit.get("route_cards"):
         result["我的旧卡"] = [short(card.get("name", "") + " " + card.get("cue", ""), 100)

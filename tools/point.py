@@ -153,6 +153,7 @@ def approach_reading(channel, phase):
            14:"这一点落在边沿后方或下方的远景，已拦住移动。请点靠里、看得清的落脚处。",
            15:"背包前面和两侧受阻，上方也没有通路，已减速停稳并交回操作。若眼前是凸出的岩檐，先看身后落脚，退到开阔处再从檐外起跳。",
            18:"脚下路线已中断。看清新图后，沿空隙走或自行跳过。",
+           19:"飞船持续推不动，已交回操纵。换一块空地或手动挪开。",
            16:"前方受阻，背包已制动，角色仍在移动。请接手并查看当前速度。"}
     if mode==5:
         arrived="已在选点旁的平地接地" if why==12 else "已接地"
@@ -162,9 +163,31 @@ def approach_reading(channel, phase):
         arrived="已到落脚点，当前站位看不清所选部位，先看画面再换观察位置。" if why==10 else ("已到目标旁，可以接步。" if speed>=.72 else "已到目标旁并稳住")
     modes={1:"步行",2:"背包",3:"失重接近",4:"飞船接近",5:"飞船着陆",6:"水中接近",7:"冰面控速"}
     used=struct.unpack_from('<i',channel,76)[0]
-    return {"结果":arrived if phase==3 else notes.get(why,"正在靠近"),
+    reading={"结果":arrived if phase==3 else notes.get(why,"正在靠近"),
             "起始距离_米":round(initial,2),"离停车点_米":round(distance,2),"相对速度_米每秒":round(speed,2),
             "移动方式":modes.get(mode,"观察"),"用过的移动方式":[name for i,name in modes.items() if used & (1<<i)]}
+    if mode in (4,5) and used & 256:
+        reading["离所选点_米"]=round(distance,2)
+        reading["离停车点_米"]=round(struct.unpack_from("<f",channel,44)[0],2)
+        reading["本次靠近_米"]=round(initial-distance,2)
+        reading["起落架已落稳"]=bool(used & 512)
+        if phase!=3 and why==5:
+            reading["结果"]="本拍到时，已靠近所选点。" if initial-distance>=3 else "本拍到时，未能明显靠近所选点。可换点或手动挪开。"
+    return reading
+
+def boarding_reading(channel,phase):
+    distance,side,outward,word=struct.unpack_from("<fffi",channel,56)
+    if word >> 16 != 0x4244:
+        return {"结果":"请先到能看清舱底入口的近处。"} if phase==5 else {}
+    stage=word & 255
+    labels={1:"仍在靠近入口",2:"已对准入口",3:"正在光束中",4:"已进舱",5:"已远离入口，交回操纵"}
+    result=labels.get(stage,"登船中")
+    if phase==7 and stage!=5:
+        result+="，这次未进舱"
+        if stage==2 and word & 1024 and not word & 512:
+            result+="，船底光束当前未开启"
+    return {"结果":result,"距舱门_米":round(distance,2),"偏离光束轴_米":round(side,2),
+            "远离舱门速度_米每秒":round(outward,2),"进过光束":bool(word & 256)}
 
 CABIN_ACTIONS = {"exit-ship":12,"board-ship":13,"suit":15,"lift":16,"wake":17}
 
@@ -235,7 +258,8 @@ def main():
                     labels={2:'walking',3:'arrived',4:'talk_visible',5:'refused',6:'stopped',7:'blocked'}
                     log(jump_event(action,phase,labels.get(phase,'waiting')),detour=bool(detour),plan_ms=ms,waypoints=waypoints,
                         **(jump_reading(channel, phase) if action in ('jump','assess') and phase>=3 else
-                           approach_reading(channel,phase) if action in APPROACH_ACTIONS and phase>=3 else {}))
+                           approach_reading(channel,phase) if action in APPROACH_ACTIONS and phase>=3 else
+                           boarding_reading(channel,phase) if action=="board-ship" and phase>=3 else {}))
                     previous=status
                 if phase>=3:
                     if action in APPROACH_ACTIONS:

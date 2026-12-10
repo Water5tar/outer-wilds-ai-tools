@@ -153,14 +153,20 @@ namespace LocalOuterWildsControl
         private void BeginShipPoint(float x,float y,bool land,bool again)
         {
             pointPilot=GetComponent<LocalFlight>();
+            // A refused pick must still identify the requested maneuver.
+            approachMode=(land || (again && pointPilot!=null && pointPilot.SelectedLanding))?5:4;
             if(pointPilot==null) {ApproachEnd(5,1);return;}
             RaycastHit hit=new RaycastHit();Vector3 facing;
             if(!again && !SelectSurface(x,y,true,out hit,out facing)) {ApproachEnd(5,2);return;}
             bool accepted=pointPilot.SelectVisible(hit,land,again);
-            approachMode=pointPilot.SelectedLanding?5:4;
             int reason;bool running;
             pointPilot.SelectedReading(out currentRange,out currentSpeed,out approachInitial,out reason,out running);
-            if(!accepted) {ApproachEnd(5,reason);return;}
+            if(!accepted)
+            {
+                // SelectVisible can reject before initializing this attempt's readings.
+                currentRange=currentSpeed=approachInitial=0f;
+                ApproachEnd(5,reason);return;
+            }
             hasDestination=destinationIsShip=true;
             approachingShip=true;SetPhase(2,"Approaching pilot selection");
         }

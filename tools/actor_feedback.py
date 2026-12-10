@@ -28,6 +28,8 @@ def feedback(payload):
         result["信号镜"] = payload["信号镜"]
     if payload.get("靠近目标"):
         result["靠近目标"] = payload["靠近目标"]
+        if result["靠近目标"].get("移动方式") == "飞船着陆" and isinstance(payload.get("ok"), bool):
+            result["工具执行成功"] = payload["ok"]
     if payload.get("登船"):
         result["登船"] = payload["登船"]
     if payload.get("自动驾驶"):

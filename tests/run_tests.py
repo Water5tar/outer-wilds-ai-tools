@@ -21,11 +21,15 @@ def main():
         scratch = Path(folder)
         os.environ["OW_BUILD_PYTHON"] = sys.executable
         for subdir, patterns in (("mod", ("*.cs", "*.ps1", "*.py")), ("tools", ("*.py", "input.cs")),
-                                 ("tests", ("test_*.py", "verify-capture-harmony.py", "audit-movement.ps1"))):
+                                 ("tests", ("test_*.py", "replay_rock_landing.py", "verify-capture-harmony.py", "audit-movement.ps1"))):
             for pattern in patterns:
                 for source in (repo / subdir).glob(pattern):
                     shutil.copyfile(source, scratch / source.name)
         shutil.copytree(repo / "tests/fixtures", scratch / "test-fixtures")
+        for log in (repo / "cases/ep06-rock-landing").rglob("*.jsonl"):
+            dest = scratch / log.relative_to(repo)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(log, dest)
         compiler = Path(os.environ["WINDIR"]) / "Microsoft.NET/Framework64/v4.0.30319/csc.exe"
         subprocess.run([str(compiler), "/nologo", "/unsafe", "/target:exe",
                         "/out:" + str(scratch / "input.exe"), str(scratch / "input.cs")], check=True)

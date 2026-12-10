@@ -581,7 +581,7 @@ class InProcessPoint:
                         fields = self.boarding_reading = boarding_reading(channel,phase)
                     if self.action in ("reach","again","land") and phase >= 3:
                         from point import approach_reading
-                        fields = self.approach_reading = approach_reading(channel,phase)
+                        fields = self.approach_reading = approach_reading(channel,phase,self.action)
                     label = POINT_PHASE_LABELS.get(phase, "waiting")
                     if self.action in ("jump", "assess") and phase >= 3:
                         from point import jump_event, jump_reading, try_directional_jump
@@ -1411,6 +1411,9 @@ def _one_interval(
         result["landing_reading"] = inproc.landing_reading
     if isinstance(inproc, InProcessPoint) and inproc.approach_reading is not None:
         result["靠近目标"] = inproc.approach_reading
+        if inproc.approach_reading.get("移动方式") == "飞船着陆":
+            result["靠近目标"] = dict(inproc.approach_reading)
+            result["靠近目标"]["游戏用时_秒"] = round(freeze_data["game_time"] - resume_data["game_time"], 4)
     if isinstance(inproc, InProcessPoint) and inproc.boarding_reading:
         result["登船"] = inproc.boarding_reading
     if isinstance(inproc, InProcessPoint) and inproc.action == "look":

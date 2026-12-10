@@ -177,8 +177,8 @@ class VisibleApproachTests(unittest.TestCase):
 
     def test_refusal_and_hover_remain_distinct_from_landing(self):
         data=bytearray(80)
-        for phase,reason,expected in [(7,8,"悬停"),(7,5,"可继续"),(3,0,"已接地"),
-                                      (3,12,"选点旁的平地接地"),(7,13,"没有全部落稳")]:
+        for phase,reason,expected in [(7,8,"悬停"),(7,5,"缺少"),(3,0,"未确认"),
+                                      (3,12,"未确认"),(7,13,"没有全部落稳")]:
             struct.pack_into("<fffiii",data,56,.3,.1,42.,5,reason,32)
             self.assertIn(expected,point.approach_reading(data,phase)["结果"])
         with patch("capture_pause.recording_protocol",return_value=12):

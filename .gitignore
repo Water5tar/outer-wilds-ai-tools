@@ -1,6 +1,7 @@
 # Source review snapshot. Only the reviewed source and the listed recording excerpts are included.
 *
 !/.gitignore
+!/.gitattributes
 !/README.md
 !/LICENSE
 !/requirements.txt
@@ -16,6 +17,8 @@
 !/tests/*.py
 !/tests/fixtures/
 !/tests/fixtures/*.cs
+!/tests/build-landing-bench.ps1
+!/cases/ep06-rock-landing/approach-trials.jsonl
 
 !/CONTRIBUTING.md
 !/SNAPSHOT.md

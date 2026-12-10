@@ -31,6 +31,18 @@ class VisibleApproachTests(unittest.TestCase):
                         root / "ApproachGeometry.cs", root / "ApproachTerrain.cs",
                         root / "test-fixtures/ApproachTerrainFixture.cs"], check=True)
 
+    def test_compiled_approach_solver(self):
+        root = Path(__file__).resolve().parent
+        core = Path(os.environ["OW_GAME_DIR"]) / "OuterWilds_Data/Managed/UnityEngine.CoreModule.dll"
+        csc = Path(os.environ["WINDIR"]) / "Microsoft.NET/Framework64/v4.0.30319/csc.exe"
+        with tempfile.TemporaryDirectory() as tmp:
+            fixture = Path(tmp) / "approach.exe"
+            shutil.copy2(core, tmp)
+            subprocess.run([csc, "/nologo", "/out:" + str(fixture), "/r:" + str(core),
+                            root / "ApproachMppi.cs", root / "test-fixtures/ApproachMppiFixture.cs"],
+                           check=True)
+            subprocess.run([fixture], check=True, timeout=10)
+
     def test_crystal_corner_and_inverted_route(self):
         subprocess.run([self.fixture, "crystal"], check=True, timeout=10)
 

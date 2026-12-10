@@ -20,7 +20,7 @@ $refs+=@('OWML.ModHelper.dll','OWML.Common.dll','OWML.Abstractions.dll','0Harmon
     ForEach-Object { "/reference:$(Join-Path $ow $_)" }
 $sources=@(
     'CameraInput.cs','PointNavigation.cs','Approach.cs','LandingScreen.cs','OutdoorLeapRules.cs','ApproachTerrain.cs','ApproachGeometry.cs','WalkingGround.cs','DirectedJump.cs','ObservationWatch.cs','ContinuousWalk.cs','ExploreNavigation.cs','SurfaceTrail.cs',
-    'KnownBodies.cs','KnownBodyNames.cs','ShoreSurvey.cs','FootingSurvey.cs','AirMotion.cs','LocalFlight.cs','PlanetLanding.cs','SelectedFlight.cs','ShipAltitudeHold.cs','CapturePause.cs','TransitionProof.cs','ShipLogRecordingClock.cs',
+    'KnownBodies.cs','KnownBodyNames.cs','ShoreSurvey.cs','FootingSurvey.cs','AirMotion.cs','LocalFlight.cs','PlanetLanding.cs','SelectedFlight.cs','SelectedApproachMppi.cs','ApproachMppi.cs','ShipAltitudeHold.cs','CapturePause.cs','TransitionProof.cs','ShipLogRecordingClock.cs',
     'FlightSafety.cs','FlightRules.cs','ScoutBindings.cs','SurvivalMath.cs','SurvivalControl.cs','NearbyInteractions.cs','NearbyRefreshSchedule.cs','NomaiTextVisibility.cs','VisitedSpace.cs','VisitedRoute.cs','PlanetAtlas.cs','TerrainMap.cs','SignalscopeAssist.cs','MasterAudioCapture.cs','IslandSeparation.cs'
 ) | ForEach-Object { Join-Path $workDir $_ }
 $compiler = Join-Path $env:WINDIR 'Microsoft.NET/Framework64/v4.0.30319/csc.exe'

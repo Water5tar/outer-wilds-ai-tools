@@ -83,6 +83,7 @@ namespace LocalOuterWildsControl
             pointResult=0; markRange=pointRange=pointStart=Vector3.Distance(ship.GetWorldCenterOfMass(),loc);
             pointSpeed=(ship.GetVelocity()-reference.GetPointVelocity(ship.GetWorldCenterOfMass())).magnitude;
             stalledTime=escapeUntil=0f;triedEscape=false;
+            approachPlanner=null;planAt=0f;havePlan=false;
             began=Time.unscaledTime; flightTime=steadyTime=avoidUntil=0;velocityTrim=Vector3.zero;
             translation=rotation=Vector3.zero;Change(Brake);return true;
         }
@@ -309,6 +310,7 @@ namespace LocalOuterWildsControl
                 Mathf.Clamp(dy*.85f,-Mathf.Min(18f,approachLimit*.76f),Mathf.Min(26f,approachLimit));
             desired+=up*vertical;
             float requestedSpeed=desired.magnitude;
+            desired=PlannedApproach(pos,delta,velocity,desired,up,budget);
             desired=ClearFlightPath(pos,desired,velocity,up,budget,flat);
             // A ship held against rock can request thrust indefinitely without moving.
             // Measure speed in the target body's frame, including its rotation.

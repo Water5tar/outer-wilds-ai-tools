@@ -16,6 +16,11 @@ namespace LocalOuterWildsControl
 {
     public sealed class CameraInput : ModBehaviour
     {
+        public override void Configure(OWML.Common.IModConfig config)
+        {
+            LocalFlight.EnableApproachMppi=config.Settings.ContainsKey("enableApproachMppi") &&
+                config.GetSettingsValue<bool>("enableApproachMppi");
+        }
         private Harmony menuHarmony;
         private const string CameraMap = "Local\\CodexOuterWildsCamera";
         private const string FeedbackMap = "Local\\CodexOuterWildsFeedback";

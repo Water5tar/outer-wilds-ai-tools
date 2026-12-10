@@ -31,6 +31,18 @@ class VisibleApproachTests(unittest.TestCase):
                         root / "ApproachGeometry.cs", root / "ApproachTerrain.cs",
                         root / "test-fixtures/ApproachTerrainFixture.cs"], check=True)
 
+    def test_compiled_approach_solver(self):
+        root = Path(__file__).resolve().parent
+        core = Path(os.environ["OW_GAME_DIR"]) / "OuterWilds_Data/Managed/UnityEngine.CoreModule.dll"
+        csc = Path(os.environ["WINDIR"]) / "Microsoft.NET/Framework64/v4.0.30319/csc.exe"
+        with tempfile.TemporaryDirectory() as tmp:
+            fixture = Path(tmp) / "approach.exe"
+            shutil.copy2(core, tmp)
+            subprocess.run([csc, "/nologo", "/out:" + str(fixture), "/r:" + str(core),
+                            root / "ApproachMppi.cs", root / "test-fixtures/ApproachMppiFixture.cs"],
+                           check=True)
+            subprocess.run([fixture], check=True, timeout=10)
+
     def test_crystal_corner_and_inverted_route(self):
         subprocess.run([self.fixture, "crystal"], check=True, timeout=10)
 
@@ -177,8 +189,8 @@ class VisibleApproachTests(unittest.TestCase):
 
     def test_refusal_and_hover_remain_distinct_from_landing(self):
         data=bytearray(80)
-        for phase,reason,expected in [(7,8,"悬停"),(7,5,"可继续"),(3,0,"已接地"),
-                                      (3,12,"选点旁的平地接地"),(7,13,"没有全部落稳")]:
+        for phase,reason,expected in [(7,8,"悬停"),(7,5,"缺少"),(3,0,"未确认"),
+                                      (3,12,"未确认"),(7,13,"没有全部落稳")]:
             struct.pack_into("<fffiii",data,56,.3,.1,42.,5,reason,32)
             self.assertIn(expected,point.approach_reading(data,phase)["结果"])
         with patch("capture_pause.recording_protocol",return_value=12):

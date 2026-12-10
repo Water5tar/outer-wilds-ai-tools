@@ -144,8 +144,10 @@ def finish_landing_picture(channel, phase):
         time.sleep(min(.12,end-current["game_time"]))
         current=capture_pause.request("status",pid)
 
-def approach_reading(channel, phase):
+def approach_reading(channel, phase, action=None):
     distance,speed,initial,mode,why=struct.unpack_from("<fffii",channel,56)
+    if phase==5 and action=="land":
+        mode=5  # Earlier modules could refuse before publishing the requested mode.
     notes={1:"请在能操控角色时选点。",2:"这条视线没有选中实体。",4:"前面受阻，换侧面或另选落脚点。",
            5:"本拍走完，可继续靠近同一点。",6:"操作已交回。",8:"所选处放不下船，已在旁边悬停。",
            9:"船已接地，请看当前停在哪里。",11:"从这侧没有找到能走或短跳上去的路线。可换一侧或另选站位。",
@@ -166,7 +168,45 @@ def approach_reading(channel, phase):
     reading={"结果":arrived if phase==3 else notes.get(why,"正在靠近"),
             "起始距离_米":round(initial,2),"离停车点_米":round(distance,2),"相对速度_米每秒":round(speed,2),
             "移动方式":modes.get(mode,"观察"),"用过的移动方式":[name for i,name in modes.items() if used & (1<<i)]}
-    if mode in (4,5) and used & 256:
+    if mode==5:
+        # Bit 256 means both endpoints refer to the original, body-fixed mark
+        # within THIS request. Older modules put the parking error at offset 56.
+        measured = phase != 5 and why != 2
+        same_mark = measured and bool(used & 256)
+        pads = bool(used & 512) if same_mark else None
+        parking = struct.unpack_from("<f",channel,44)[0] if same_mark else distance
+        gain = initial-distance if same_mark else None
+        reading.update({
+            "导航状态": {3:"结束",5:"拒绝",6:"停止",7:"受阻"}.get(phase,"执行中"),
+            "控制器原因码": why,
+            "起始距离_米": round(initial,2) if measured else None,
+            "离所选点_米": round(distance,2) if same_mark else None,
+            "离停车点_米": round(parking,2) if measured else None,
+            "本次靠近_米": round(gain,2) if same_mark else None,
+            "相对速度_米每秒": round(speed,2) if measured else None,
+            "起落架已落稳": pads,
+            "着陆结果": "未知" if pads is None else ("接地点未确认" if pads else "未接地"),
+            "阻塞原因": "未知" if phase==7 else None,
+        })
+        if phase==5:
+            reading["用过的移动方式"]=[]
+        if phase==3 and why in (0,12) and pads:
+            reading["着陆结果"]="已着陆"
+        elif phase==3 or why==9:
+            reading["结果"]="起落架已接地，未确认在目标处完成着陆。" if pads else "本拍已结束，未确认起落架接地。"
+        elif why==5:
+            if gain is None:
+                reading["结果"]="本拍到时，缺少到同一选点的起终读数。"
+            else:
+                reading["结果"]="本拍到时，已靠近所选点。" if gain>=3 else "本拍到时，未能明显靠近所选点。可换点或手动挪开。"
+        elif why==4:
+            reading["结果"]="起飞后起落架仍接地，已交回操纵。"
+        elif why==13:
+            reading["结果"]="起落架没有全部落稳，可另选一块空地。"
+        elif phase==7 and why not in notes:
+            reading["结果"]="进场受阻，原因未知。"
+        return reading
+    if mode==4 and used & 256:
         reading["离所选点_米"]=round(distance,2)
         reading["离停车点_米"]=round(struct.unpack_from("<f",channel,44)[0],2)
         reading["本次靠近_米"]=round(initial-distance,2)
@@ -258,7 +298,7 @@ def main():
                     labels={2:'walking',3:'arrived',4:'talk_visible',5:'refused',6:'stopped',7:'blocked'}
                     log(jump_event(action,phase,labels.get(phase,'waiting')),detour=bool(detour),plan_ms=ms,waypoints=waypoints,
                         **(jump_reading(channel, phase) if action in ('jump','assess') and phase>=3 else
-                           approach_reading(channel,phase) if action in APPROACH_ACTIONS and phase>=3 else
+                           approach_reading(channel,phase,action) if action in APPROACH_ACTIONS and phase>=3 else
                            boarding_reading(channel,phase) if action=="board-ship" and phase>=3 else {}))
                     previous=status
                 if phase>=3:
